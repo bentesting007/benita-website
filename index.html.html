@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="BENITA Digital Solutions – Premium digital transformation company providing branding, web development, mobile apps, AI automation, ERP, CRM, and digital marketing services.">
+<meta name="keywords" content="digital transformation, web development, mobile app development, AI automation, branding, SEO, digital marketing, ERP, CRM">
+<meta property="og:title" content="BENITA Digital Solutions – YOUR VISION. OUR TECHNOLOGY.">
+<meta property="og:description" content="We engineer powerful digital ecosystems through branding, software, AI automation, mobile apps, websites, and growth marketing.">
+<title>BENITA Digital Solutions – YOUR VISION. OUR TECHNOLOGY.</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#010208;--blue:#006EF6;--blue2:#0070F0;--white:#F2F2F2;
+  --glass:rgba(0,110,246,0.07);--glass-border:rgba(0,110,246,0.18);
+  --glow:0 0 40px rgba(0,110,246,0.25);--glow2:0 0 80px rgba(0,110,246,0.15);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'Inter',sans-serif;overflow-x:hidden;cursor:none}
+h1,h2,h3,h4,h5{font-family:'Space Grotesk',sans-serif}
+
+/* CURSOR */
+#cursor{position:fixed;width:12px;height:12px;background:var(--blue);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s,width .3s,height .3s,opacity .3s;mix-blend-mode:screen}
+#cursor-trail{position:fixed;width:36px;height:36px;border:1px solid rgba(0,110,246,0.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left .12s ease,top .12s ease,width .3s,height .3s,opacity .3s}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.2rem 4rem;display:flex;align-items:center;justify-content:space-between;transition:background .4s,backdrop-filter .4s,border-bottom .4s}
+nav.scrolled{background:rgba(1,2,8,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border)}
+.nav-logo{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:700;color:var(--white);text-decoration:none;letter-spacing:.05em}
+.nav-logo span{color:var(--blue)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:rgba(242,242,242,0.7);text-decoration:none;font-size:.875rem;font-weight:500;letter-spacing:.05em;transition:color .3s;text-transform:uppercase}
+.nav-links a:hover{color:var(--blue)}
+.nav-cta{background:var(--blue);color:#fff;padding:.6rem 1.6rem;border-radius:4px;font-size:.875rem;font-weight:600;letter-spacing:.05em;text-decoration:none;transition:box-shadow .3s,transform .3s}
+.nav-cta:hover{box-shadow:0 0 30px rgba(0,110,246,0.5);transform:translateY(-1px)}
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:.5rem}
+.nav-toggle span{width:24px;height:2px;background:var(--white);transition:all .3s;display:block}
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(1,2,8,0.97);flex-direction:column;gap:0;padding:1rem 0;border-bottom:1px solid var(--glass-border)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.75rem 1.5rem;display:block}
+  .nav-toggle{display:flex}
+  .nav-cta{display:none}
+}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center;padding:0 2rem}
+canvas#particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(0,110,246,0.1);border:1px solid rgba(0,110,246,0.3);border-radius:100px;padding:.35rem 1rem;font-size:.78rem;color:rgba(0,110,246,1);letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-bottom:2rem;animation:fadeUp .8s ease both}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--blue);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.5)}}
+.hero h1{font-size:clamp(3rem,8vw,7rem);font-weight:700;line-height:1;letter-spacing:-.02em;margin-bottom:1.5rem;animation:fadeUp .9s .1s ease both}
+.hero h1 .line2{background:linear-gradient(135deg,var(--blue),#00c6ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{max-width:600px;font-size:1.1rem;color:rgba(242,242,242,0.6);line-height:1.7;margin-bottom:2.5rem;animation:fadeUp .9s .2s ease both}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;animation:fadeUp .9s .3s ease both}
+.btn-primary{background:var(--blue);color:#fff;padding:.85rem 2.2rem;border-radius:5px;font-size:.95rem;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:all .3s;letter-spacing:.03em;position:relative;overflow:hidden;display:inline-block}
+.btn-primary::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.15),transparent);opacity:0;transition:opacity .3s}
+.btn-primary:hover{box-shadow:0 0 40px rgba(0,110,246,0.5),0 8px 30px rgba(0,110,246,0.3);transform:translateY(-2px)}
+.btn-primary:hover::after{opacity:1}
+.btn-outline{color:var(--white);padding:.85rem 2.2rem;border-radius:5px;font-size:.95rem;font-weight:600;text-decoration:none;border:1px solid rgba(242,242,242,0.2);cursor:pointer;transition:all .3s;letter-spacing:.03em;display:inline-block}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue);box-shadow:0 0 20px rgba(0,110,246,0.15)}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;color:rgba(242,242,242,0.3);font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;animation:fadeUp 1s .8s ease both}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,rgba(0,110,246,0.5),transparent);animation:scrollLine 2s infinite}
+@keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTIONS */
+section{padding:7rem 4rem;position:relative}
+@media(max-width:768px){section{padding:4rem 1.5rem}}
+.section-label{display:inline-flex;align-items:center;gap:.6rem;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:1rem}
+.section-label::before{content:'';width:20px;height:1px;background:var(--blue)}
+.section-title{font-size:clamp(2rem,4vw,3.2rem);font-weight:700;line-height:1.1;letter-spacing:-.02em;margin-bottom:1.5rem}
+.section-sub{font-size:1.05rem;color:rgba(242,242,242,0.55);line-height:1.7;max-width:560px}
+
+/* CLIENTS */
+.clients{padding:3rem 4rem;border-top:1px solid rgba(0,110,246,0.1);border-bottom:1px solid rgba(0,110,246,0.1);overflow:hidden}
+.clients-label{text-align:center;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(242,242,242,0.3);margin-bottom:2rem}
+.marquee-wrap{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.marquee{display:flex;gap:4rem;animation:marquee 20s linear infinite}
+.marquee:hover{animation-play-state:paused}
+.client-item{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;color:rgba(242,242,242,0.2);white-space:nowrap;transition:color .3s;letter-spacing:.05em;text-transform:uppercase}
+.client-item:hover{color:rgba(0,110,246,0.7)}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+@media(max-width:768px){.about-grid{grid-template-columns:1fr;gap:3rem}}
+.about-visual{position:relative}
+.about-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:2rem;backdrop-filter:blur(10px)}
+.about-stat{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
+.stat-box{background:rgba(0,110,246,0.06);border:1px solid rgba(0,110,246,0.12);border-radius:10px;padding:1.2rem;text-align:center}
+.stat-num{font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;color:var(--blue)}
+.stat-label{font-size:.75rem;color:rgba(242,242,242,0.5);margin-top:.3rem;letter-spacing:.05em}
+.glow-orb{position:absolute;width:300px;height:300px;background:radial-gradient(circle,rgba(0,110,246,0.15),transparent 70%);border-radius:50%;top:-50px;right:-50px;pointer-events:none;filter:blur(40px)}
+
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem}
+@media(max-width:1024px){.services-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.services-grid{grid-template-columns:1fr}}
+.service-card{background:rgba(0,110,246,0.04);border:1px solid rgba(0,110,246,0.1);border-radius:14px;padding:2rem;transition:all .4s;cursor:pointer;position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,110,246,0.08),transparent);opacity:0;transition:opacity .4s}
+.service-card:hover{border-color:rgba(0,110,246,0.4);transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,110,246,0.15)}
+.service-card:hover::before{opacity:1}
+.service-icon{width:44px;height:44px;background:rgba(0,110,246,0.12);border:1px solid rgba(0,110,246,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem;font-size:1.3rem}
+.service-card h3{font-size:1.05rem;font-weight:600;margin-bottom:.6rem;letter-spacing:-.01em}
+.service-card p{font-size:.85rem;color:rgba(242,242,242,0.5);line-height:1.6}
+.card-arrow{position:absolute;bottom:1.5rem;right:1.5rem;width:28px;height:28px;border:1px solid rgba(0,110,246,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;color:var(--blue);transition:all .3s}
+.service-card:hover .card-arrow{background:var(--blue);border-color:var(--blue);color:#fff;transform:translate(2px,-2px)}
+
+/* WHY */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:4rem}
+@media(max-width:900px){.why-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.why-grid{grid-template-columns:1fr}}
+.why-card{text-align:center;padding:2rem 1.5rem;border:1px solid rgba(0,110,246,0.08);border-radius:14px;background:var(--glass);transition:all .4s}
+.why-card:hover{border-color:rgba(0,110,246,0.3);box-shadow:var(--glow)}
+.why-icon{font-size:2rem;margin-bottom:1rem}
+.why-card h3{font-size:1rem;font-weight:600;margin-bottom:.6rem}
+.why-card p{font-size:.82rem;color:rgba(242,242,242,0.45);line-height:1.6}
+
+/* PORTFOLIO */
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+@media(max-width:900px){.portfolio-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.portfolio-grid{grid-template-columns:1fr}}
+.portfolio-item{border-radius:14px;overflow:hidden;position:relative;cursor:pointer;height:240px;background:var(--glass);border:1px solid var(--glass-border)}
+.port-bg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2rem;transition:transform .4s}
+.portfolio-item:hover .port-bg{transform:scale(1.05)}
+.portfolio-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(1,2,8,0.95),rgba(0,110,246,0.1));opacity:0;transition:opacity .4s;display:flex;flex-direction:column;justify-content:flex-end;padding:1.5rem}
+.portfolio-item:hover .portfolio-overlay{opacity:1}
+.portfolio-overlay h3{font-size:1rem;font-weight:600;margin-bottom:.3rem}
+.portfolio-overlay span{font-size:.78rem;color:var(--blue)}
+
+/* TECH STACK */
+.tech-grid{display:flex;flex-wrap:wrap;gap:1rem;margin-top:3rem;justify-content:center}
+.tech-pill{display:inline-flex;align-items:center;gap:.5rem;background:rgba(0,110,246,0.06);border:1px solid rgba(0,110,246,0.15);border-radius:100px;padding:.5rem 1.2rem;font-size:.82rem;font-weight:500;color:rgba(242,242,242,0.7);transition:all .3s;cursor:default}
+.tech-pill:hover{background:rgba(0,110,246,0.15);border-color:rgba(0,110,246,0.4);color:var(--white);transform:translateY(-2px)}
+.tech-pill span{font-size:1rem}
+
+/* AI SECTION */
+.ai-section{background:linear-gradient(135deg,rgba(0,110,246,0.05),rgba(0,110,246,0.02));border-top:1px solid rgba(0,110,246,0.08);border-bottom:1px solid rgba(0,110,246,0.08)}
+.ai-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+@media(max-width:768px){.ai-inner{grid-template-columns:1fr}}
+.ai-features{display:flex;flex-direction:column;gap:1.2rem;margin-top:2rem}
+.ai-feat{display:flex;gap:1rem;padding:1.2rem;background:rgba(0,110,246,0.04);border:1px solid rgba(0,110,246,0.1);border-radius:10px;transition:all .3s}
+.ai-feat:hover{border-color:rgba(0,110,246,0.3);background:rgba(0,110,246,0.08)}
+.ai-feat-icon{font-size:1.3rem;flex-shrink:0}
+.ai-feat h4{font-size:.9rem;font-weight:600;margin-bottom:.3rem}
+.ai-feat p{font-size:.8rem;color:rgba(242,242,242,0.45)}
+.ai-visual{position:relative;display:flex;align-items:center;justify-content:center;height:320px}
+.ai-ring{position:absolute;border:1px solid rgba(0,110,246,0.15);border-radius:50%;animation:spin 20s linear infinite}
+.ai-ring:nth-child(1){width:300px;height:300px}
+.ai-ring:nth-child(2){width:220px;height:220px;animation-direction:reverse;animation-duration:14s}
+.ai-ring:nth-child(3){width:140px;height:140px;animation-duration:9s}
+.ai-core{width:80px;height:80px;background:linear-gradient(135deg,var(--blue),#00c6ff);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;box-shadow:0 0 60px rgba(0,110,246,0.4);position:relative;z-index:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* PROCESS */
+.process-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem}
+@media(max-width:768px){.process-layout{grid-template-columns:1fr;gap:2rem}}
+.process-list{position:relative;margin-top:4rem}
+@media(max-width:768px){.process-list{margin-top:1rem}}
+.process-list::before{content:'';position:absolute;left:24px;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--blue),rgba(0,110,246,0.1))}
+.process-item{display:flex;gap:2rem;margin-bottom:3rem;position:relative}
+.process-num{width:48px;height:48px;border-radius:50%;background:rgba(0,110,246,0.1);border:1px solid rgba(0,110,246,0.3);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--blue);font-size:.9rem;flex-shrink:0;position:relative;z-index:1}
+.process-content{padding-top:.6rem}
+.process-content h3{font-size:1.05rem;font-weight:600;margin-bottom:.5rem}
+.process-content p{font-size:.85rem;color:rgba(242,242,242,0.5);line-height:1.6}
+
+/* TESTIMONIALS */
+.testimonials-slider{margin-top:3rem;position:relative;overflow:hidden}
+.testimonials-track{display:flex;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.testimonial-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:2.5rem;min-width:calc(50% - .75rem);flex-shrink:0;margin-right:1.5rem}
+@media(max-width:768px){.testimonial-card{min-width:100%;margin-right:0}}
+.testimonial-stars{color:var(--blue);margin-bottom:1rem;font-size:1rem;letter-spacing:.1em}
+.testimonial-text{font-size:.95rem;color:rgba(242,242,242,0.7);line-height:1.7;margin-bottom:1.5rem;font-style:italic}
+.testimonial-author{display:flex;align-items:center;gap:.75rem}
+.author-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--blue),#00c6ff);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0}
+.author-name{font-weight:600;font-size:.9rem}
+.author-role{font-size:.78rem;color:rgba(242,242,242,0.4)}
+.slider-dots{display:flex;justify-content:center;gap:.5rem;margin-top:2rem}
+.dot{width:6px;height:6px;border-radius:50%;background:rgba(0,110,246,0.3);cursor:pointer;transition:all .3s}
+.dot.active{background:var(--blue);width:20px;border-radius:3px}
+.slider-btns{display:flex;gap:.75rem;justify-content:center;margin-top:1.5rem}
+.slider-btn{width:40px;height:40px;border:1px solid rgba(0,110,246,0.2);border-radius:50%;background:transparent;color:var(--blue);cursor:pointer;font-size:1rem;transition:all .3s;display:flex;align-items:center;justify-content:center}
+.slider-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* CTA BANNER */
+.cta-section{padding:4rem}
+@media(max-width:768px){.cta-section{padding:2rem 1.5rem}}
+.cta-banner{background:linear-gradient(135deg,rgba(0,110,246,0.15),rgba(0,110,246,0.03));border-radius:20px;padding:5rem;text-align:center;border:1px solid rgba(0,110,246,0.15);position:relative;overflow:hidden}
+@media(max-width:768px){.cta-banner{padding:3rem 2rem}}
+.cta-glow{position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(0,110,246,0.2),transparent 70%);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;transition:left .2s,top .2s}
+.cta-banner h2{font-size:clamp(2rem,4vw,3rem);font-weight:700;margin-bottom:1rem;position:relative}
+.cta-banner p{color:rgba(242,242,242,0.6);margin-bottom:2rem;position:relative}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+@media(max-width:768px){.contact-grid{grid-template-columns:1fr;gap:3rem}}
+.contact-info{display:flex;flex-direction:column;gap:1.5rem;margin-top:2rem}
+.contact-item{display:flex;gap:1rem;align-items:flex-start}
+.contact-icon{width:40px;height:40px;background:rgba(0,110,246,0.08);border:1px solid rgba(0,110,246,0.15);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.contact-item h4{font-size:.85rem;font-weight:600;margin-bottom:.2rem}
+.contact-item p{font-size:.82rem;color:rgba(242,242,242,0.5)}
+.contact-form{background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:2.5rem;backdrop-filter:blur(10px)}
+.form-group{margin-bottom:1.2rem}
+.form-group label{display:block;font-size:.78rem;font-weight:600;color:rgba(242,242,242,0.6);margin-bottom:.5rem;letter-spacing:.05em;text-transform:uppercase}
+.form-group input,.form-group textarea,.form-group select{width:100%;background:rgba(0,0,0,0.3);border:1px solid rgba(0,110,246,0.15);border-radius:8px;padding:.75rem 1rem;color:var(--white);font-family:'Inter',sans-serif;font-size:.9rem;outline:none;transition:border-color .3s}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:rgba(0,110,246,0.5)}
+.form-group textarea{resize:vertical;min-height:120px}
+.form-group select{cursor:pointer}
+.form-group select option{background:var(--bg);color:var(--white)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:500px){.form-row{grid-template-columns:1fr}}
+.whatsapp-btn{display:inline-flex;align-items:center;gap:.5rem;color:rgba(242,242,242,0.5);font-size:.82rem;margin-top:1rem;text-decoration:none;transition:color .3s}
+.whatsapp-btn:hover{color:#25D366}
+.submit-btn{width:100%;justify-content:center;display:flex;align-items:center;gap:.5rem;padding:.85rem 2rem;font-size:.95rem}
+
+/* FOOTER */
+footer{padding:4rem;border-top:1px solid rgba(0,110,246,0.1)}
+@media(max-width:768px){footer{padding:3rem 1.5rem}}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.footer-grid{grid-template-columns:1fr}}
+.footer-brand p{font-size:.85rem;color:rgba(242,242,242,0.45);line-height:1.7;margin-top:1rem;max-width:280px}
+.footer-links h4{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(242,242,242,0.4);margin-bottom:1rem}
+.footer-links ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.footer-links a{font-size:.85rem;color:rgba(242,242,242,0.5);text-decoration:none;transition:color .3s}
+.footer-links a:hover{color:var(--blue)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(0,110,246,0.08);padding-top:2rem;font-size:.8rem;color:rgba(242,242,242,0.3);flex-wrap:wrap;gap:1rem}
+.social-links{display:flex;gap:.75rem;margin-top:1.5rem}
+.social-link{width:36px;height:36px;border:1px solid rgba(0,110,246,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:rgba(242,242,242,0.5);text-decoration:none;transition:all .3s}
+.social-link:hover{border-color:var(--blue);color:var(--blue);box-shadow:0 0 15px rgba(0,110,246,0.3)}
+
+/* SCROLL ANIMATIONS */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.counter-num{font-family:'Space Grotesk',sans-serif}
+
+/* NOTIFICATION */
+.notification{position:fixed;bottom:2rem;right:2rem;background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);border-radius:10px;padding:1rem 1.5rem;color:#10b981;font-size:.85rem;font-weight:600;z-index:9999;transform:translateY(100px);opacity:0;transition:all .4s;backdrop-filter:blur(10px)}
+.notification.show{transform:translateY(0);opacity:1}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+<div class="notification" id="notification">✓ Message sent! We'll respond within 24 hours.</div>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">BENITA<span>.</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Start Project</a>
+  <div class="nav-toggle" id="navToggle" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <canvas id="particles"></canvas>
+  <div class="hero-badge">🚀 Premium Digital Transformation Agency</div>
+  <h1>YOUR VISION.<br><span class="line2">OUR TECHNOLOGY.</span></h1>
+  <p class="hero-sub">We engineer powerful digital ecosystems through branding, software, AI automation, mobile apps, websites, and growth marketing.</p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn-primary">Start Your Project →</a>
+    <a href="#portfolio" class="btn-outline">Explore Our Work</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- CLIENTS MARQUEE -->
+<div class="clients">
+  <div class="clients-label">Trusted by innovative businesses worldwide</div>
+  <div class="marquee-wrap">
+    <div class="marquee">
+      <span class="client-item">TechNova Corp</span>
+      <span class="client-item">FinEdge Capital</span>
+      <span class="client-item">MedCore Health</span>
+      <span class="client-item">AeroSync AI</span>
+      <span class="client-item">UrbanFlow</span>
+      <span class="client-item">DataPeak Analytics</span>
+      <span class="client-item">LumenBuild</span>
+      <span class="client-item">QuantumRetail</span>
+      <span class="client-item">NexaLogic</span>
+      <span class="client-item">TechNova Corp</span>
+      <span class="client-item">FinEdge Capital</span>
+      <span class="client-item">MedCore Health</span>
+      <span class="client-item">AeroSync AI</span>
+      <span class="client-item">UrbanFlow</span>
+      <span class="client-item">DataPeak Analytics</span>
+      <span class="client-item">LumenBuild</span>
+      <span class="client-item">QuantumRetail</span>
+      <span class="client-item">NexaLogic</span>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT SECTION -->
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <div class="section-label">About BENITA</div>
+      <h2 class="section-title">Engineering Digital Excellence Since Day One</h2>
+      <p class="section-sub">BENITA Digital Solutions is a premium technology company built on a singular promise — transforming ambitious visions into powerful digital realities. We blend strategy, design, and engineering to deliver experiences that define industries.</p>
+      <div style="margin-top:2rem;display:flex;flex-direction:column;gap:.8rem">
+        <div style="display:flex;gap:.7rem;align-items:center;font-size:.9rem;color:rgba(242,242,242,.65)"><span style="color:var(--blue);font-weight:700">✦</span> End-to-end digital transformation partner</div>
+        <div style="display:flex;gap:.7rem;align-items:center;font-size:.9rem;color:rgba(242,242,242,.65)"><span style="color:var(--blue);font-weight:700">✦</span> AI-first approach to every solution</div>
+        <div style="display:flex;gap:.7rem;align-items:center;font-size:.9rem;color:rgba(242,242,242,.65)"><span style="color:var(--blue);font-weight:700">✦</span> 24/7 dedicated support and delivery</div>
+        <div style="display:flex;gap:.7rem;align-items:center;font-size:.9rem;color:rgba(242,242,242,.65)"><span style="color:var(--blue);font-weight:700">✦</span> Proven results across 12 industries</div>
+      </div>
+    </div>
+    <div class="about-visual reveal">
+      <div class="glow-orb"></div>
+      <div class="about-card">
+        <div style="font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(242,242,242,.4);margin-bottom:1.5rem">Company Metrics</div>
+        <div class="about-stat">
+          <div class="stat-box"><div class="stat-num counter-num" data-target="250">0</div><div class="stat-label">Projects Delivered</div></div>
+          <div class="stat-box"><div class="stat-num counter-num" data-target="98" data-suffix="%">0</div><div class="stat-label">Client Satisfaction</div></div>
+          <div class="stat-box"><div class="stat-num counter-num" data-target="50">0</div><div class="stat-label">Expert Engineers</div></div>
+          <div class="stat-box"><div class="stat-num counter-num" data-target="12">0</div><div class="stat-label">Industries Served</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES SECTION -->
+<section id="services" style="padding-top:0">
+  <div class="section-label">What We Build</div>
+  <h2 class="section-title">End-to-End Digital Services</h2>
+  <p class="section-sub">From concept to launch and beyond — every service engineered to drive measurable impact.</p>
+  <div class="services-grid">
+    <div class="service-card reveal"><div class="service-icon">✦</div><h3>Branding & Identity</h3><p>Strategic brand architecture, visual identity systems, and brand guidelines that position you as a market leader.</p><div class="card-arrow">→</div></div>
+    <div class="service-card reveal"><div class="service-icon">◈</div><h3>Logo Design</h3><p>Iconic, timeless logos crafted to communicate your essence and leave a lasting first impression.</p><div class="card-arrow">→</div></div>
+    <div class="service-card reveal"><div class="service-icon">⬡</div><h3>Website Development</h3><p>High-performance websites and web apps built with Next.js, React, and modern technologies for elite user experiences.</p><div class="card-arrow">→</div></div>
+    <div class="service-card reveal"><div class="service-icon">◉</div><h3>Mobile App Development</h3><p>Native and cross-platform iOS & Android apps that users love, engineered for speed and scalability.</p><div class="card-arrow">→</div></div>
+    <div class="service-card reveal"><div class="service-icon">⬢</div><h3>Custom Software</h3><p>Bespoke software solutions, APIs, and SaaS platforms engineered to your unique business requirements.</p><div class="card-arrow">→</div></div>
+    <div class="service-card reveal"><div class="service-icon">◈</div><h3>SEO & Growth</h3><p>Data-driven SEO strategies and technical optimization that drive organic traffic and sustainable revenue growth.</p><div class="card-arrow">→</div></div>
+    <div class="service-card reveal"><div class="service-icon">⬟</div><h3>Social Media Marketing</h3><p>Performance-focused content strategies that build communities and convert followers into customers.</p><div class="card-arrow">→</div></div>
+    <div class="service-card reveal"><div class="service-icon">◎</div><h3>Google & Meta Ads</h3><p>Precision-targeted PPC campaigns that maximize ROAS and deliver measurable growth across all ad platforms.</p><div class="card-arrow">→</div></div>
+    <div class="service-card reveal" style="border-color:rgba(0,110,246,0.25);background:rgba(0,110,246,0.06)"><div class="service-icon" style="background:rgba(0,110,246,0.2)">⚡</div><h3>AI Automation & ERP/CRM</h3><p>Intelligent automation, workflow optimization, and enterprise systems that scale your operations with zero friction.</p><div class="card-arrow">→</div></div>
+  </div>
+</section>
+
+<!-- WHY BENITA -->
+<section style="padding-top:0">
+  <div style="text-align:center">
+    <div class="section-label" style="justify-content:center">Why Choose Us</div>
+    <h2 class="section-title">Built Different. Delivered Better.</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal"><div class="why-icon">🎯</div><h3>Strategy-First</h3><p>Every project begins with deep discovery and strategic alignment before a single line of code is written.</p></div>
+    <div class="why-card reveal"><div class="why-icon">⚡</div><h3>Lightning Fast</h3><p>We deliver premium results at startup speed — without cutting corners on quality or performance.</p></div>
+    <div class="why-card reveal"><div class="why-icon">🤖</div><h3>AI-Powered</h3><p>We embed AI into every solution — automating workflows, personalizing experiences, and scaling intelligence.</p></div>
+    <div class="why-card reveal"><div class="why-icon">🛡️</div><h3>Zero Compromise</h3><p>Security, scalability, and performance aren't afterthoughts — they're built into our engineering DNA.</p></div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" style="padding-top:0">
+  <div class="section-label">Our Work</div>
+  <h2 class="section-title">Showcasing Digital Excellence</h2>
+  <div class="portfolio-grid">
+    <div class="portfolio-item reveal"><div class="port-bg" style="background:linear-gradient(135deg,#001a4d,#004499)">🏥</div><div class="portfolio-overlay"><h3>MedCore Platform</h3><span>Healthcare SaaS · Web App</span></div></div>
+    <div class="portfolio-item reveal"><div class="port-bg" style="background:linear-gradient(135deg,#0a0a1a,#001a40)">📊</div><div class="portfolio-overlay"><h3>FinEdge Dashboard</h3><span>Fintech · Mobile App</span></div></div>
+    <div class="portfolio-item reveal"><div class="port-bg" style="background:linear-gradient(135deg,#001830,#003377)">🛍️</div><div class="portfolio-overlay"><h3>QuantumRetail</h3><span>E-Commerce · Brand Identity</span></div></div>
+    <div class="portfolio-item reveal"><div class="port-bg" style="background:linear-gradient(135deg,#020b1a,#012060)">🤖</div><div class="portfolio-overlay"><h3>AeroSync AI Platform</h3><span>AI Automation · Software</span></div></div>
+    <div class="portfolio-item reveal"><div class="port-bg" style="background:linear-gradient(135deg,#0a1520,#002255)">🏗️</div><div class="portfolio-overlay"><h3>LumenBuild ERP</h3><span>Enterprise · ERP System</span></div></div>
+    <div class="portfolio-item reveal" style="display:flex;align-items:center;justify-content:center;border-color:rgba(0,110,246,0.25)"><div style="text-align:center;padding:2rem"><div style="font-size:2.5rem;font-weight:700;font-family:'Space Grotesk',sans-serif;color:var(--blue)">250+</div><div style="font-size:.85rem;color:rgba(242,242,242,.5);margin-top:.5rem">Projects delivered globally</div><a href="#contact" class="btn-primary" style="margin-top:1.2rem;font-size:.8rem;padding:.6rem 1.4rem">View All Work</a></div></div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section style="text-align:center;padding-top:0">
+  <div class="section-label" style="justify-content:center">Technology Stack</div>
+  <h2 class="section-title">Built With World-Class Tech</h2>
+  <p class="section-sub" style="margin:0 auto 0">We leverage the most powerful and battle-tested technologies to engineer scalable, future-proof solutions.</p>
+  <div class="tech-grid">
+    <div class="tech-pill reveal"><span>⚡</span> Next.js</div>
+    <div class="tech-pill reveal"><span>⚛</span> React</div>
+    <div class="tech-pill reveal"><span>🔷</span> TypeScript</div>
+    <div class="tech-pill reveal"><span>🎨</span> Tailwind CSS</div>
+    <div class="tech-pill reveal"><span>🔥</span> Firebase</div>
+    <div class="tech-pill reveal"><span>📱</span> React Native</div>
+    <div class="tech-pill reveal"><span>🌐</span> Node.js</div>
+    <div class="tech-pill reveal"><span>🐘</span> PostgreSQL</div>
+    <div class="tech-pill reveal"><span>☁️</span> AWS</div>
+    <div class="tech-pill reveal"><span>🤖</span> OpenAI API</div>
+    <div class="tech-pill reveal"><span>🔮</span> Three.js</div>
+    <div class="tech-pill reveal"><span>💨</span> GSAP</div>
+    <div class="tech-pill reveal"><span>🛡️</span> GraphQL</div>
+    <div class="tech-pill reveal"><span>📊</span> Stripe</div>
+    <div class="tech-pill reveal"><span>🐳</span> Docker</div>
+    <div class="tech-pill reveal"><span>🔄</span> CI/CD</div>
+  </div>
+</section>
+
+<!-- AI INNOVATION -->
+<section class="ai-section" id="ai">
+  <div class="ai-inner">
+    <div>
+      <div class="section-label">AI Innovation</div>
+      <h2 class="section-title">Intelligence Built Into Everything</h2>
+      <p class="section-sub">We don't just add AI as a feature — we architect entire intelligent systems that learn, adapt, and scale with your business.</p>
+      <div class="ai-features">
+        <div class="ai-feat reveal"><div class="ai-feat-icon">🧠</div><div><h4>Intelligent Automation</h4><p>Eliminate repetitive workflows with AI agents that work around the clock, making data-driven decisions autonomously.</p></div></div>
+        <div class="ai-feat reveal"><div class="ai-feat-icon">💬</div><div><h4>AI Chatbots & Assistants</h4><p>Custom LLM-powered assistants trained on your business data to handle support, sales, and internal operations.</p></div></div>
+        <div class="ai-feat reveal"><div class="ai-feat-icon">📊</div><div><h4>Predictive Analytics</h4><p>Machine learning models that forecast trends, customer behavior, and business opportunities before they happen.</p></div></div>
+      </div>
+    </div>
+    <div class="ai-visual">
+      <div class="ai-ring"></div>
+      <div class="ai-ring"></div>
+      <div class="ai-ring"></div>
+      <div class="ai-core">🤖</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="process-layout">
+    <div>
+      <div class="section-label">How We Work</div>
+      <h2 class="section-title">A Process Built for Precision</h2>
+      <p class="section-sub">Our battle-tested methodology ensures every project is delivered on time, on budget, and beyond expectations.</p>
+    </div>
+    <div class="process-list">
+      <div class="process-item reveal"><div class="process-num">01</div><div class="process-content"><h3>Discovery & Strategy</h3><p>Deep-dive sessions to understand your business, competitors, and objectives. We build the blueprint before touching code.</p></div></div>
+      <div class="process-item reveal"><div class="process-num">02</div><div class="process-content"><h3>Design & Architecture</h3><p>UI/UX wireframes, system architecture, and technical specifications crafted for scalability and user delight.</p></div></div>
+      <div class="process-item reveal"><div class="process-num">03</div><div class="process-content"><h3>Engineering & Development</h3><p>Agile sprints with transparent progress. Clean code, thorough testing, and continuous delivery to staging environments.</p></div></div>
+      <div class="process-item reveal"><div class="process-num">04</div><div class="process-content"><h3>Launch & Growth</h3><p>Precision deployment, performance monitoring, and ongoing optimization to scale your digital product continuously.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="padding-top:0">
+  <div class="section-label">Client Stories</div>
+  <h2 class="section-title">Words From Those We've Built For</h2>
+  <div class="testimonials-slider">
+    <div class="testimonials-track" id="testimTrack">
+      <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"BENITA transformed our entire digital presence in 8 weeks. The website they built generates 3x more leads than our previous one. Their AI automation saved us 20 hours per week in manual tasks."</p><div class="testimonial-author"><div class="author-avatar">SR</div><div><div class="author-name">Sarah Reynolds</div><div class="author-role">CEO · TechNova Corp</div></div></div></div>
+      <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"The custom ERP system BENITA built replaced three separate tools and cut our operational costs by 40%. Their team thinks like business strategists, not just developers."</p><div class="testimonial-author"><div class="author-avatar">MK</div><div><div class="author-name">Michael Karim</div><div class="author-role">COO · LumenBuild</div></div></div></div>
+      <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"Our mobile app reached 10,000 users in the first month post-launch. BENITA's attention to UX details and performance is genuinely world-class. I've worked with 5 agencies — none come close."</p><div class="testimonial-author"><div class="author-avatar">AP</div><div><div class="author-name">Aisha Patel</div><div class="author-role">Founder · UrbanFlow</div></div></div></div>
+      <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"ROAS on our Meta Ads campaigns jumped from 1.8x to 5.4x within 6 weeks of BENITA taking over. Their data-driven approach and creative strategy are simply unmatched in the market."</p><div class="testimonial-author"><div class="author-avatar">JL</div><div><div class="author-name">James Liu</div><div class="author-role">Marketing Director · QuantumRetail</div></div></div></div>
+    </div>
+  </div>
+  <div class="slider-dots" id="sliderDots">
+    <div class="dot active" onclick="goToSlide(0)"></div>
+    <div class="dot" onclick="goToSlide(1)"></div>
+  </div>
+  <div class="slider-btns">
+    <button class="slider-btn" onclick="goToSlide(Math.max(0,currentSlide-1))">←</button>
+    <button class="slider-btn" onclick="goToSlide(Math.min(1,currentSlide+1))">→</button>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-section">
+  <div class="cta-banner" id="ctaBanner">
+    <div class="cta-glow" id="ctaGlow"></div>
+    <div class="section-label" style="justify-content:center">Ready to Build?</div>
+    <h2>Let's Engineer Your<br>Digital Future Together</h2>
+    <p>Join 250+ businesses that chose BENITA to transform their vision into reality.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;position:relative">
+      <a href="#contact" class="btn-primary">Start Your Project →</a>
+      <a href="https://wa.me/919999999999?text=Hi%20BENITA,%20I'd%20like%20to%20discuss%20a%20project" target="_blank" class="btn-outline" style="display:inline-flex;align-items:center;gap:.5rem">💬 WhatsApp Us</a>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT SECTION -->
+<section id="contact">
+  <div class="contact-grid">
+    <div>
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Let's Start Building Your Vision</h2>
+      <p class="section-sub">Tell us about your project and we'll get back to you within 24 hours with a tailored strategy.</p>
+      <div class="contact-info">
+        <div class="contact-item"><div class="contact-icon">📧</div><div><h4>Email Us</h4><p>hello@benitadigital.com</p></div></div>
+        <div class="contact-item"><div class="contact-icon">💬</div><div><h4>WhatsApp</h4><p>+91 99999 99999</p></div></div>
+        <div class="contact-item"><div class="contact-icon">📍</div><div><h4>Location</h4><p>Hyderabad, India · Remote Worldwide</p></div></div>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" id="fname" placeholder="John"></div>
+        <div class="form-group"><label>Last Name</label><input type="text" id="lname" placeholder="Doe"></div>
+      </div>
+      <div class="form-group"><label>Email Address</label><input type="email" id="email" placeholder="john@company.com"></div>
+      <div class="form-group"><label>Company</label><input type="text" id="company" placeholder="Your Company Name"></div>
+      <div class="form-group"><label>Service Required</label>
+        <select id="service">
+          <option value="">Select a service...</option>
+          <option>Website Development</option>
+          <option>Mobile App Development</option>
+          <option>Branding & Logo Design</option>
+          <option>AI Automation</option>
+          <option>ERP / CRM Systems</option>
+          <option>Digital Marketing (SEO/Ads)</option>
+          <option>Custom Software Development</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Project Brief</label><textarea id="message" placeholder="Tell us about your project, goals, and timeline..."></textarea></div>
+      <button class="btn-primary submit-btn" id="submitBtn" onclick="handleSubmit()">Send Message →</button>
+      <a href="https://wa.me/919999999999?text=Hi%20BENITA,%20I'd%20like%20to%20discuss%20a%20project" target="_blank" class="whatsapp-btn">💬 Prefer WhatsApp? Chat with us directly</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700">BENITA<span style="color:var(--blue)">.</span></div>
+      <p>BENITA Digital Solutions is a premium technology company engineering powerful digital ecosystems for ambitious businesses worldwide.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" title="LinkedIn">in</a>
+        <a href="#" class="social-link" title="Twitter/X">X</a>
+        <a href="#" class="social-link" title="Instagram">ig</a>
+        <a href="#" class="social-link" title="Facebook">fb</a>
+      </div>
+    </div>
+    <div class="footer-links"><h4>Services</h4><ul><li><a href="#services">Web Development</a></li><li><a href="#services">Mobile Apps</a></li><li><a href="#services">Branding</a></li><li><a href="#services">AI Automation</a></li><li><a href="#services">ERP & CRM</a></li><li><a href="#services">Digital Marketing</a></li></ul></div>
+    <div class="footer-links"><h4>Company</h4><ul><li><a href="#about">About Us</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#process">Our Process</a></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div class="footer-links"><h4>Legal</h4><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">Cookie Policy</a></li><li><a href="#">Refund Policy</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 BENITA Digital Solutions. All rights reserved.</span>
+    <span style="color:rgba(242,242,242,0.15)">YOUR VISION. OUR TECHNOLOGY.</span>
+  </div>
+</footer>
+
+<script>
+// CUSTOM CURSOR
+const cursor=document.getElementById('cursor');
+const trail=document.getElementById('cursor-trail');
+let mx=0,my=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cursor.style.left=mx+'px';cursor.style.top=my+'px';
+  setTimeout(()=>{trail.style.left=mx+'px';trail.style.top=my+'px'},80);
+});
+document.querySelectorAll('a,button,.service-card,.portfolio-item,.why-card,.tech-pill').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.width='20px';cursor.style.height='20px';trail.style.width='60px';trail.style.height='60px';trail.style.opacity='.5'});
+  el.addEventListener('mouseleave',()=>{cursor.style.width='12px';cursor.style.height='12px';trail.style.width='36px';trail.style.height='36px';trail.style.opacity='1'});
+});
+
+// MOBILE NAV
+function toggleNav(){document.getElementById('navLinks').classList.toggle('open')}
+
+// NAV SCROLL
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60);
+});
+
+// PARTICLES
+const canvas=document.getElementById('particles');
+const ctx=canvas.getContext('2d');
+let W,H,particles=[];
+function resize(){W=canvas.width=canvas.offsetWidth;H=canvas.height=canvas.offsetHeight}
+resize();
+window.addEventListener('resize',resize);
+class Particle{
+  constructor(){this.reset()}
+  reset(){this.x=Math.random()*W;this.y=Math.random()*H;this.size=Math.random()*1.5+.5;this.speedX=(Math.random()-.5)*.3;this.speedY=(Math.random()-.5)*.3;this.opacity=Math.random()*.4+.1}
+  update(){this.x+=this.speedX;this.y+=this.speedY;if(this.x<0||this.x>W||this.y<0||this.y>H)this.reset()}
+  draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fillStyle=`rgba(0,110,246,${this.opacity})`;ctx.fill()}
+}
+for(let i=0;i<120;i++)particles.push(new Particle());
+function animParticles(){
+  ctx.clearRect(0,0,W,H);
+  particles.forEach(p=>{p.update();p.draw()});
+  particles.forEach((p,i)=>{
+    particles.slice(i+1).forEach(q=>{
+      const d=Math.hypot(p.x-q.x,p.y-q.y);
+      if(d<120){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle=`rgba(0,110,246,${.06*(1-d/120)})`;ctx.stroke()}
+    });
+  });
+  requestAnimationFrame(animParticles);
+}
+animParticles();
+
+// SCROLL REVEAL
+const reveals=document.querySelectorAll('.reveal');
+const revealObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revealObs.unobserve(e.target)}});
+},{threshold:.12});
+reveals.forEach(r=>revealObs.observe(r));
+
+// COUNTER ANIMATION
+const counters=document.querySelectorAll('.counter-num');
+const counterObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const target=+e.target.dataset.target;
+      const suffix=e.target.dataset.suffix||'+';
+      let current=0;
+      const step=target/60;
+      const timer=setInterval(()=>{
+        current+=step;
+        if(current>=target){current=target;clearInterval(timer)}
+        e.target.textContent=Math.floor(current)+suffix;
+      },25);
+      counterObs.unobserve(e.target);
+    }
+  });
+},{threshold:.5});
+counters.forEach(c=>counterObs.observe(c));
+
+// TESTIMONIAL SLIDER
+let currentSlide=0;
+const track=document.getElementById('testimTrack');
+const dots=document.querySelectorAll('.dot');
+function goToSlide(n){
+  currentSlide=Math.max(0,Math.min(1,n));
+  track.style.transform=`translateX(calc(-${currentSlide*(50+1.5)}%))`;
+  dots.forEach((d,i)=>d.classList.toggle('active',i===currentSlide));
+}
+setInterval(()=>goToSlide(currentSlide===1?0:1),5000);
+
+// CTA GLOW MOUSE FOLLOW
+const ctaBanner=document.getElementById('ctaBanner');
+const ctaGlow=document.getElementById('ctaGlow');
+ctaBanner&&ctaBanner.addEventListener('mousemove',e=>{
+  const rect=ctaBanner.getBoundingClientRect();
+  ctaGlow.style.left=(e.clientX-rect.left)+'px';
+  ctaGlow.style.top=(e.clientY-rect.top)+'px';
+});
+
+// FORM SUBMIT
+function handleSubmit(){
+  const btn=document.getElementById('submitBtn');
+  const fname=document.getElementById('fname').value;
+  const email=document.getElementById('email').value;
+  if(!fname||!email){
+    btn.textContent='Please fill required fields';
+    btn.style.background='#ef4444';
+    setTimeout(()=>{btn.textContent='Send Message →';btn.style.background='';},2000);
+    return;
+  }
+  btn.textContent='Sending...';
+  btn.disabled=true;
+  setTimeout(()=>{
+    btn.textContent='✓ Message Sent!';
+    btn.style.background='#10b981';
+    const notif=document.getElementById('notification');
+    notif.classList.add('show');
+    setTimeout(()=>notif.classList.remove('show'),4000);
+    setTimeout(()=>{btn.textContent='Send Message →';btn.style.background='';btn.disabled=false;},3000);
+  },1500);
+}
+</script>
+</body>
+</html>
